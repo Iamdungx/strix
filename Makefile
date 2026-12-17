@@ -101,3 +101,13 @@ tui-test:
 
 tui-lint:
 	cd strix/interface/tui && test -z "$$(gofmt -l .)" && go vet ./...
+
+STRIX_SANDBOX_IMAGE ?= ghcr.io/usestrix/strix-sandbox:1.4.2
+
+docker-build-sandbox:
+	bash scripts/docker.sh dev
+	@echo "Local tag: strix-sandbox:dev — export STRIX_IMAGE=strix-sandbox:dev to use it."
+
+docker-pull-sandbox:
+	bash .cursor/setup-docker.sh pull
+	@echo "Using image: $(STRIX_SANDBOX_IMAGE)"
